@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle user journeys</title>
+<meta name="claude:search" content="A companion page to a product design case study: five journey maps from user research on a resale marketplace app, each with a persona strip, six moments, mood faces, why-it-hurts tags and how-might-we questions, plus a table of session notes. Navy and lime, board-style layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: Circle's own look. Navy bands for turning points, white and mist for reading, lime only where the buyer or seller gets help. One reading column, wide stages for pictures. */
+:root{--navy:#15202B;--navy2:#1E2B37;--navy3:#2C3B49;--lime:#9CEF43;--lime2:#CFF9A4;--limetint:#F0FCE3;--greenink:#284C01;--paper:#FFFFFF;--mist:#F4F5F6;--text:#181818;--muted:#62666B;--line:#E2E4E6;--purple:#4B1C71;--purpletint:#F3F0FF;--alert:#B93A0E;--alerttint:#FDEDE6;--amber:#8A5A00;--ambertint:#FFF4D6;
+--sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--voice:'DM Sans','Plus Jakarta Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1.0625rem/1.62 var(--sans)}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.1}
+h2{font-size:clamp(1.75rem,3.6vw,2.75rem);font-weight:800;max-width:22ch}
+h3{font-size:1.1875rem;font-weight:700;letter-spacing:-.012em;line-height:1.3}
+a{color:inherit}button{font:inherit;color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.col{max-width:680px}.col>p+p{margin-top:1em}
+section{padding:clamp(64px,9vw,116px) 0;scroll-margin-top:46px}
+.navy{background:var(--navy);color:#fff}.mist{background:var(--mist)}
+.ch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9375rem;margin-bottom:18px}
+.ch span{width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:.8125rem;font-weight:800;flex:none}
+.lead{font-size:clamp(1.125rem,1.6vw,1.28rem);line-height:1.55;margin-top:20px;max-width:62ch}
+.navy .lead{color:#E3E8EC}
+.small{font-size:.875rem;line-height:1.5;color:var(--muted)}.navy .small{color:#A9B4BE}
+.sub{margin-top:clamp(52px,7vw,80px);font-size:clamp(1.375rem,2.6vw,1.875rem);font-weight:800;max-width:30ch;line-height:1.18;letter-spacing:-.02em}
+.tag{display:inline-block;font-size:.8125rem;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--text)}
+.tag.c{background:var(--limetint);color:var(--greenink)}.tag.p{background:var(--purpletint);color:var(--purple)}.tag.a{background:var(--alerttint);color:var(--alert)}.tag.m{background:var(--ambertint);color:var(--amber)}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+</head>
+<body>
+
+<style>
+.jtop{background:var(--navy);color:#fff;padding:22px 0}
+.jtop .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.jtop b{font-size:.9375rem}
+.jtop a{color:var(--lime);font-weight:700;text-decoration:none;font-size:.9375rem}
+.jtop a:hover{text-decoration:underline}
+#c5{padding-top:clamp(40px,6vw,72px)}
+</style>
+<header class="jtop"><div class="wrap"><b>Circle case study: user research journey maps</b><a href="../index.html">Back to the case study</a></div></header>
+<style>
+#c5 .wrap{max-width:1280px}
+.jx{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:44px;align-items:start}
+.rail{position:sticky;top:20px;display:grid;gap:8px;min-width:0}
+.rail button{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 12px;cursor:pointer;transition:border-color .2s,background .2s}
+.rail button:hover{border-color:var(--navy)}
+.rail button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.rail .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.875rem;background:var(--limetint);color:var(--greenink)}
+.rail button.on .av{background:var(--lime);color:var(--navy)}
+.rail b{display:block;font-size:.9375rem;line-height:1.2}
+.rail small{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}
+.rail button.on small{color:#C6CED5}
+.rail .note{font-size:.8125rem;color:var(--muted);line-height:1.45;padding:6px 4px}
+.jlist{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);min-width:0}
+.jm{scroll-margin-top:20px;border-radius:24px;background:var(--mist);padding:clamp(16px,2vw,24px)}
+.jm .hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.jm h3{font-size:1.5rem;font-weight:800}
+.jm .who{font-size:.875rem;color:var(--muted);font-weight:600}
+.jm .line{margin-top:6px;font:italic 500 1.0625rem/1.4 var(--voice);color:var(--navy)}
+.persona{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.persona div{background:#fff;border-radius:14px;padding:12px 14px;font-size:.875rem;line-height:1.45}
+.persona small{display:block;font-weight:800;font-size:.75rem;color:var(--muted);margin-bottom:2px}
+.jscroll{overflow-x:auto;margin-top:14px;padding-bottom:6px}
+.board{display:grid;grid-template-columns:96px repeat(6,minmax(0,1fr));gap:6px;min-width:860px}
+.board .rl{font-size:.75rem;font-weight:800;color:var(--muted);padding:10px 6px 0 0;line-height:1.3}
+.board .rl span{display:block;font-weight:500;margin-top:2px}
+.board .sh{background:var(--navy);color:#fff;border-radius:12px;padding:9px 11px;font-weight:800;font-size:.8125rem;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.board .sh i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:.6875rem;flex:none}
+.board .c{background:#fff;border-radius:12px;padding:10px 11px;font-size:.84rem;line-height:1.45}
+.board .c.th{font:italic 500 .9rem/1.38 var(--voice);color:var(--navy)}
+.board .c.why{background:var(--alerttint)}
+.board .c.why.ok{background:var(--limetint)}
+.board .c.hmw{background:var(--purpletint);color:var(--purple);font-weight:600}
+.board .bias{display:inline-block;font-style:normal;font-weight:800;font-size:.6875rem;border-radius:999px;padding:2px 8px;background:#fff;color:var(--alert);margin-bottom:5px;border:1.5px solid currentColor}
+.board .c.why.ok .bias{color:var(--greenink)}
+.board .feel{grid-column:2 / span 6;position:relative;height:130px;background:#fff;border-radius:12px}
+.board .feel svg{position:absolute;inset:0;width:100%;height:100%}
+.board .feel .face{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%)}
+.board .feel .face svg{position:static;width:34px;height:34px}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.moments div{border-radius:14px;padding:14px;font-size:.9375rem;line-height:1.5;background:#fff;border-top:4px solid var(--navy)}
+.moments .pk{border-color:var(--lime)}.moments .dr{border-color:var(--alert)}.moments .en{border-color:var(--purple)}
+.moments small{display:block;font-weight:800;font-size:.8125rem;margin-bottom:4px}
+.moments b{display:block}
+.notes-t{margin-top:56px}
+.ntbl{overflow-x:auto;margin-top:16px;border-radius:18px;border:1px solid var(--line)}
+.ntbl table{border-collapse:collapse;width:100%;min-width:980px;font-size:.875rem;line-height:1.4}
+.ntbl th,.ntbl td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+.ntbl thead th{background:var(--navy);color:#fff;font-size:.8125rem;font-weight:800;position:sticky;top:0}
+.ntbl td:first-child{font-weight:700;width:22%}
+.ntbl td.y{background:var(--limetint);color:var(--greenink);font-weight:600}
+.ntbl td.n{color:#B0B5BA}
+.ntbl td.cnt{font-weight:800;text-align:center;width:60px}
+.ntbl td.cd{color:#33373B;width:24%}
+.ntbl tr:last-child td{border-bottom:0}
+@media (max-width:900px){.persona{grid-template-columns:1fr 1fr}.moments{grid-template-columns:1fr}}
+@media (max-width:900px){.jx{grid-template-columns:minmax(0,1fr)}.rail{top:0;z-index:6;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;background:#fff;padding:10px 0;margin:0 calc(-1*clamp(18px,4vw,40px));padding-left:clamp(18px,4vw,40px)}.rail .note{display:none}.rail button{grid-template-columns:28px auto;padding:6px 12px 6px 6px}.rail .av{width:28px;height:28px}.rail small{display:none}}
+</style>
+<style>
+.board .c.why{background:#fff}
+.board .c.why p+.bias{margin-top:8px}
+.board .c.why p{margin:0}
+.board .bias.ok{color:var(--greenink)}
+.board .c.hmw::before{content:"How might we ";font-weight:800}
+.board .feel{height:150px}
+.board .feel .zl{position:absolute;left:8px;font-size:.6875rem;font-weight:700;color:var(--muted)}
+.board .feel .dl{position:absolute;transform:translate(-50%,-100%);font-size:.75rem;font-weight:800;color:var(--alert)}
+.board .feel .dl.up{color:var(--greenink)}.board .feel .dl.flat{color:var(--muted)}
+.moments{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.moments .lf{border-color:var(--lime2)}
+.side{margin-top:18px;background:#fff;border-radius:18px;padding:clamp(16px,2vw,22px)}
+.side h4{font-size:1.125rem;font-weight:800;line-height:1.25}
+.side>p{margin-top:4px;font-size:.9375rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.steps li{background:var(--mist);border-radius:12px;padding:12px;font-size:.84rem;line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.steps .st{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:800;color:var(--muted)}
+.steps .st svg{width:28px;height:28px;flex:none}
+.steps b{font-size:.9rem;line-height:1.3}
+.side .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.side .pair div{border-radius:12px;padding:12px 14px;font-size:.9375rem;line-height:1.5}
+.side .pair small{display:block;font-weight:800;font-size:.75rem;margin-bottom:2px}
+.side .pair .h{background:var(--purpletint);color:var(--purple)}
+.side .pair .w{background:var(--ambertint);color:#5C3D00}
+.jm .foot{margin-top:12px;font-size:.8125rem;color:var(--muted)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.side .pair{grid-template-columns:1fr}}
+</style>
+<section id="c5">
+  <div class="wrap">
+    <p class="ch"><span>4</span>From chapter 4 of the case study</p>
+    <h2>User research: 5 people, 5 journey maps.</h2>
+    <div class="col"><p class="lead">Each person shared their screen and used Circle for something they really wanted. Three also tried selling. I watched what they did and listened to what they said. Everyone came in ready to act, and everyone left the app to check something before deciding.</p><p class="small" style="margin-top:12px">Pick a person to jump to their map, or keep scrolling. Every map has the same layout. First comes who they are. Then come six stages, each with what they did, what they said, how willing they were to keep going, why it hurt and a question for design. Last come the peak, the biggest drop and the end. The "why it hurts" tags say where the moment broke: <b>Block</b> is what they noticed, <b>Interpret</b> is how they read it, <b>Act</b> is the effort it took and <b>Store</b> is the feeling they left with. <b>Works</b> marks what helped. Quotes are paraphrased. Mood changes are my estimates: 5 is small, 10 is clear, 15 or more is big. On a phone, swipe each map sideways.</p></div>
+    <div class="jx">
+      <div class="rail" id="rail" role="tablist" aria-label="Choose a person">
+        <button role="tab" data-j="p1"><span class="av">P1</span><span><b>The community collector</b><small>Buyer</small></span></button>
+        <button role="tab" data-j="p2"><span class="av">P2</span><span><b>The new-home hobbyist</b><small>Buyer, then seller</small></span></button>
+        <button role="tab" data-j="p3"><span class="av">P3</span><span><b>The spec checker</b><small>Buyer</small></span></button>
+        <button role="tab" data-j="p4"><span class="av">P4</span><span><b>The deal hunter</b><small>Buyer, then seller</small></span></button>
+        <button role="tab" data-j="p5"><span class="av">P5</span><span><b>The careful tech seller</b><small>Seller, then buyer</small></span></button>
+      </div>
+      <div class="jlist" id="jlist"></div>
+    </div>
+    <div class="notes-t">
+      <h3 class="sub" style="margin-top:0">The session notes, in one table</h3>
+      <p class="lead" style="margin-top:12px">Every pattern from user research: who showed it, how many of the 5, and what Circle's own data or app says about it. "Not raised" means the person did not bring it up. It does not mean they disagreed.</p>
+      <div class="ntbl"><table>
+        <thead><tr><th>What came up</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>Count</th><th>What Circle's data or app says</th></tr></thead>
+        <tbody id="ntb"></tbody>
+      </table></div>
+      <p class="small" style="margin-top:12px">P4's session was in Hindi, and her notes were translated. P5's last two seller stages are what he expects to happen, from what the app told him.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var d=document;
+  /* Journeys, from the session journey canvas. y is the mood line's height on a 240-high band: 20 to 81 is keen, 81 to 141 unsure, 141 to 200 losing trust. */
+  var J=[
+   {id:'p1',name:'The community collector',tag:'Participant 1 · Buyer · Session 1',line:'He came ready to buy. He left because he couldn\'t check what was real, or what he was agreeing to.',
+    who:'31, product designer. A super user of second-hand buying.',wants:'Watches and collectibles he can trust are real.',buys:'Reddit and WhatsApp groups, where moderators vouch for sellers and ban scammers. Also Cashify and OLX.',came:'He had never heard of Circle. He doubts apps he sees in Instagram ads.',
+    s:[
+     ['Get in','Sign up','First visit. He gives a spare phone number to get past sign-up.','I don\'t know this app. Why does it need my number and location first?',119,'-5',[['Act','Phone and location are asked for early, before he trusts the app. He used a spare number.']],'let a new buyer look around before asking for personal details?'],
+     ['Look around','Browse collectibles','Scrolls GTA and Pokémon collectibles and brand goodies.','This is 3D-printed. On what basis is it "authentic"?',155,'-20',[['Interpret','An "authenticity" tag sits on 3D-printed items, so the tag stops meaning anything.'],['Interpret','Brand goodies could be copies, and there is no way to check.']],'make "authentic" mean something a buyer can check?'],
+     ['Judge the item','Product page','Opens watches and phones. Reads the condition, the photos and the seller\'s profile.','84% battery is "lightly used"? Says who?',137,'+10',[['Interpret','Condition words are the seller\'s own, and vague. Photos could be AI. New seller, no sales yet. Key specs are not at the top.'],['Works','Exact photos and a working video.']],'help buyers judge condition with less guessing?'],
+     ['Check the price','Compare elsewhere','Checks the same items on official stores and Cashify.','I can get it new, with warranty, for about the same.',155,'-10',[['Interpret','Some prices are above new: shoes at ₹16k that cost about ₹6k new. An iPhone 15 at about ₹45k with no warranty, when Cashify gives 6 to 12 months.']],'show if a price is fair next to new or refurbished?'],
+     ['Offer or buy','Make Offer or Buy Now','Looks at both buttons. Asks what each one really does.','What am I agreeing to? The delivery fee shows only after Buy Now. That\'s dangerous.',173,'-10',[['Act','The rules are unclear. Can he offer above the price? Is it in stock? Can a seller refuse? Is there a full refund if they cancel?'],['Act','The delivery fee shows only after Buy Now.']],'make the rules and the full cost clear before the tap?'],
+     ['Decide','Look for a person','Looks for a way to talk to the seller, or to Circle.','In my groups, moderators vouch for sellers. Here I\'d have to trust Circle in the middle.',191,'-10',[['Store','Email support feels like a bank. In-app chat feels slower than WhatsApp. He calls it an OLX clone and goes back to his groups.']],'give buyers the trust a good moderator gives?']],
+    km:[['pk','The peak · Stage 3','Real photos and a working video lifted his trust a little.'],['dr','The biggest drop · Stage 2','"Authentic" tags on items he could tell were 3D-printed.'],['en','The end · Stage 6','He goes back to Reddit and WhatsApp groups, where a moderator stands behind the seller.']]},
+
+   {id:'p2',name:'The new-home hobbyist',tag:'Participant 2 · Buyer, then seller · Session 2',line:'She came in keen. Search, filters and prices close to new wore her down, and she left to research.',
+    who:'24, product manager. Moved house a month ago.',wants:'A music keyboard for a new hobby, up to about ₹6k if used. Also selling two bedside tables.',buys:'Compares with new prices on Google and Amazon before deciding.',came:'Keen. A new hobby and a new home to set up.',
+    s:[
+     ['Get in','Search "keyboard"','Searches "keyboard" and gets computer keyboards. Finds music ones under Hobbies.','I meant a music keyboard. Oh, it\'s under Hobbies.',74,'-5',[['Interpret','Search can\'t tell which "keyboard" she means. She finds the right category herself.']],'help search understand what kind of item someone means?'],
+     ['Look around','Filters','Adds filters for type, price and condition.','Zero results. And going back wiped my search.',101,'-15',[['Act','One filter left zero results and was hard to clear. Going back lost the search.'],['Interpret','"Lightly used" should include "like new". She wants a filter for the year bought.']],'make filters easy to undo, and keep the search?'],
+     ['Judge the item','Product page','Watches videos for worn keys and springs. Reads the reviews.','The video helps. But these 5-star reviews sound fake.',110,'-5',[['Interpret','Reviews with odd wording look fake. The "buyers who bought musical instruments" section is unclear.'],['Works','Videos show real wear.']],'make reviews and videos build trust, not doubt?'],
+     ['Check the price','Compare with new','Googles new prices: ₹4k to ₹25k and up. Sets ₹6k as her cap for used.','If used costs almost the same as new, I\'ll just buy new.',128,'-10',[['Interpret','Some used Casio prices sit close to new. She leans to new, and would check Amazon.']],'show a used price next to new, so its value is clear?'],
+     ['Offer or buy','Read the offers','Sees a listing that already has 10 offers.','Ten people already offered. Mine won\'t win. I\'ll find one with none.',137,'-5',[['Interpret','She reads "offers" as discounts for her. Many offers make a lower price feel unlikely.']],'make the offer count clear about what it means for her?'],
+     ['Decide','Leave to think','Stops. Plans to chat or call the seller, and check Amazon.','I won\'t buy in a rush. I want to talk to the seller first.',155,'-10',[['Store','She needs a quick chat or call with the seller, and delivery in 1 to 2 days. She leaves to research elsewhere.']],'let buyers get quick answers from the seller, and know when it arrives?']],
+    km:[['pk','The peak · Stage 1','She came in keen, and found the music keyboards under Hobbies.'],['dr','The biggest drop · Stage 2','Filters gave zero results, and going back lost her search.'],['en','The end · Stage 6','She leaves to research elsewhere before she decides.']],
+    side:{t:'Same person, as a seller: listing two bedside tables',p:'Selling felt easier than buying. The gaps were about media and money.',
+     st:[['Start a listing','+10 · Peak','k','The listing flow felt very easy.'],['Add photos','-5','u','She had trouble getting photos in from her gallery.'],['Add a video','-5','u','The video prompt was confusing.'],['Set the price','±0','u','She saw the price tip late. Then she changed ₹2,500 to ₹2,449.'],['See what I\'ll get','-5','u','She wanted to know the exact amount she would get in hand.']],
+     h:'show sellers their take-home and a fair price, while they set the price?',w:'Circle says "below the seller\'s minimum" is one reason offer tries fail. If sellers set prices without seeing their take-home, minimums may sit high. Worth checking.'}},
+
+   {id:'p3',name:'The spec checker',tag:'Participant 3 · Buyer · Session 3',line:'He came ready to judge on facts. Circle didn\'t give him the facts, so he went to other sites to find them.',
+    who:'30, engineering lead. Has bought second-hand in Japan, at a mall shop and on Amazon.',wants:'A second-hand coffee maker.',buys:'Electronics from a shop in Japan, MyGate, Amazon Refurbished and NewJaisa.',came:'High standards. Expects a clear grade and full specs, like the stores he knows.',
+    s:[
+     ['Get in','Search "coffee maker"','Searches for a second-hand coffee maker. Finds listings.','For second-hand electronics, the grade is what matters.',74,'±0',[['Works','Search found coffee makers straight away.']],'show a clear condition grade right in the search results?'],
+     ['Look around','Browse listings','Opens a Philips drip coffee maker: a known brand, and cheap.','Most of these listing photos look really unclean.',92,'-10',[['Block','Most listings looked very unclean. Photos and video were poor, with no description.']],'help sellers show a clean item in good light?'],
+     ['Judge the item','Product page','Reads the condition. Looks for specs, and finds none.','Without the specs, I can\'t make any decision here.',119,'-15',[['Interpret','"Lightly used" and "regularly used" aren\'t one system, so they feel made up.'],['Interpret','No specs: features, voltage, wattage or capacity.']],'give every listing one grading system and the key specs?'],
+     ['Check the price','Research on other sites','Checks Amazon, the Philips site and Croma: 1000 W, 10 cups, 2-year warranty.','Is this model discontinued? Can I still get refills?',110,'+5',[['Act','He can\'t copy the product name to search. The answers come from other sites, not Circle.']],'bring the model\'s specs into Circle, so buyers don\'t leave?'],
+     ['Offer or buy','A test offer','Sends an offer of ₹200, just to find the seller\'s lowest price.','The minimum is hidden, so I\'ll test it. And call them bids, not offers.',128,'-10',[['Act','The seller\'s lowest price and the fulfilment fee are both hidden.'],['Interpret','"10+ offers" confused him. "Bids" would be clearer.']],'show the full cost up front, and explain what offers mean?'],
+     ['Decide','Weigh a fair price','Works out a fair price from quality, the year bought, and whether the model is discontinued.','It says 2024, but there\'s no bill. How do I know?',146,'-10',[['Store','The year bought isn\'t checked, and most sellers have no bill. He can\'t decide inside the app.']],'check the year bought, for example by batch number?']],
+    km:[['pk','The peak · Stage 1','He came in curious, and search found what he wanted.'],['dr','The biggest drop · Stage 3','No specs and no real grade, so he couldn\'t judge the item.'],['lf','A lift, off Circle · Stage 4','His only lift came from other sites. Circle lost that moment.'],['en','The end · Stage 6','He can\'t check the year or the specs, so he can\'t decide in the app.']]},
+
+   {id:'p4',name:'The deal hunter',tag:'Participant 4 · Buyer, then seller · Session 4',line:'She came in ready to bid. She read offers as an auction, had to guess the seller\'s lowest price, and wanted a price tip when she sold.',
+    who:'25, scientist in a government job. The session was in Hindi, and the notes are translated.',wants:'Headphones and a walking pad, well below the new price. And to sell a watch she got as a gift.',buys:'Has tried OLX and NoBroker. Neither ended in a purchase.',came:'Second-hand only makes sense if it\'s much cheaper than new.',
+    s:[
+     ['Get in','Browse headphones','Opens Sony headphones because they look new.','It looks new, but it costs about the same as a new one.',83,'-5',[['Interpret','Priced at or above new, so "used" offers no saving.']],'show how a used price compares with new, on the listing?'],
+     ['Look around','Pick a walking pad','Picks the Cult walking pad that says "new" and has 10+ offers.','10+ offers? People are bidding, so it must be a good deal.',74,'+5',[['Interpret','She read the offer count as an auction. That sets up the confusion later.'],['Works','The offer count made the listing feel worth a look.']],'explain what the offer count means, so it isn\'t read as an auction?'],
+     ['Judge the item','Product page','Checks photos for wear, the year bought, bill, warranty, return policy and seller score.','Does it have the original bill and warranty? What\'s the incline?',83,'-5',[['Interpret','She doesn\'t know what motor power a walking pad needs. She uses Cult\'s 4 HP treadmill as a yardstick.'],['Works','Photos, year, bill and warranty were things she could check.']],'explain specs like motor power in plain words?'],
+     ['Check the price','Google it','Googles the new price (₹12,000 to ₹13,000), reviews, and the right motor power.','₹10,000 used, ₹12,000 to ₹13,000 new. Only a little cheaper.',92,'-5',[['Act','She has to leave the app for the new price, reviews and specs.']],'bring the new price and reviews into Circle?'],
+     ['Offer or buy','Bid and guess','Tries to bid above ₹10,000: not allowed. ₹5,000 is blocked. ₹8,000 goes through.','Isn\'t this an auction? What\'s the lowest the seller will take?',119,'-15',[['Act','The seller\'s minimum is hidden, so she guesses until one goes through.'],['Interpret','She thought it was an auction. Bidding above the price isn\'t allowed.']],'help buyers pick an amount that will go through, without showing the seller\'s minimum?'],
+     ['Decide','Wait and hedge','Would wait until noon the next day, while bidding on 4 or 5 other listings.','Will the seller call me? If the replies aren\'t good, I\'ll try another app or buy new.',128,'-5',[['Store','She worried the seller would call her directly, and had no sense of when she\'d hear back.']],'tell buyers when to expect a reply, and that their number stays private?']],
+    km:[['pk','The peak · Stage 2','Seeing 10+ offers made the walking pad feel like a good deal.'],['dr','The biggest drop · Stage 5','Bidding above the price wasn\'t allowed, and she had to guess the seller\'s minimum.'],['en','The end · Stage 6','She would wait until noon the next day, while bidding on other listings too.']],
+    side:{t:'Same person, as a seller: listing a watch',p:'Describing the item was the hard part. She wants help with the price, but the final say.',
+     st:[['Describe the watch','-5','u','She didn\'t know the model. Questions like movement or power type confused her.'],['Add photos','-5','u','The 5-photo minimum annoyed her.'],['Add a video','±0','u','She skipped the working video.'],['Describe condition','+5 · Peak','k','Easy: slightly used, bought in 2025, a gift, original straps, nothing replaced.'],['Set the price','-5','u','She guessed ₹3,000 as the market price. She asked ₹2,000, with ₹1,000 as her lowest.']],
+     h:'suggest a price from photos, condition and year bought, while the seller keeps the final say?',w:'Circle says "below the seller\'s minimum" is one reason offer tries fail. Here the seller guessed her own minimum too, so buyers and sellers are both guessing.'}},
+
+   {id:'p5',name:'The careful tech seller',tag:'Participant 5 · Seller, then buyer · Session 5',line:'He\'d happily sell here. What worries him is pricing alone, waiting for verification, and handing over his laptop before he\'s paid.',
+    who:'33, works in cybersecurity. Into gaming.',wants:'To sell his unused MacBook, then buy a ThinkPad and a mini PC. No hurry.',buys:'Has sold only on Reddit, a ROG Ally. Avoids OLX: too many scams.',came:'Has posted on the app before, but never sold there.',
+    s:[
+     ['Decide to sell','Choose where to list','Plans to sell his unused MacBook first, then buy a ThinkPad and a mini PC.','I\'d definitely list it here. On OLX, anyone can post anything.',74,'+5',[['Works','Circle feels safer than OLX, where unverified listings mean scams.']],'show sellers what makes Circle safer than OLX, right as they decide?'],
+     ['Research price','Check other sites','Checks Reddit, OLX, ChatGPT and other listings of the same model.','The same model goes for ₹80,000 to ₹95,000. One asks ₹110,000.',83,'-5',[['Act','There is no price guide in the app, so he researches on three other sites.']],'give sellers a typical sale range, so they don\'t research elsewhere?'],
+     ['Add media','Photos and video','Adds photos. Puts the working video in the photo section.','Oh, the video goes in its own field?',92,'-5',[['Interpret','He didn\'t realise the working video has its own field.'],['Works','Photo tips by category, like good lighting, build confidence.']],'make the video field obvious, with photo tips for each category?'],
+     ['Set the price','Pick a number','Sets ₹90,000, from what other listings of the same model ask.','A price suggestion would really help. One subtle line, not forced on me.',101,'-5',[['Act','No suggested price, and no typical sale range for that model and condition.']],'suggest a price in one quiet line, with the seller in control?'],
+     ['Get verified','After posting','Learns verification happens after posting, and takes 24 hours.','So it\'s checked only after I post, and that takes 24 hours?',110,'-5',[['Interpret','Verification comes only after posting, and takes 24 hours.']],'explain verification and its timing before the seller posts?'],
+     ['Hand it over','Pickup and payout','Pickup is the next day. Payment comes about 2 days later.','They take my laptop, and I wait 2 days to be paid?',137,'-15',[['Store','Losing the laptop before being paid makes him anxious.']],'pay sellers faster, or show exactly when the money arrives?']],
+    km:[['pk','The peak · Stage 1','He\'d definitely list here: Circle feels safer than OLX.'],['dr','A slow slide · Stages 2 to 5','Small frictions add up: price research, the video field, verification timing.'],['en','The biggest drop and the end · Stage 6','Handing over the laptop, then waiting about 2 days to be paid.']],
+    side:{t:'Same person, as a buyer: looking at laptops',p:'He judges listings like a detective. Claims that don\'t add up, and offers that don\'t sell, make him suspicious.',
+     st:[['Pick by photos','±0 · Works','k','The best-looking photos decide which listings he opens. Then he filters by price and specs.'],['Check the claims','-10','u','3 to 5 hours of battery at under 90% battery health? Impossible.'],['Spot the too-good deal','-5','u','A near-perfect 2023 laptop at a very good price felt suspicious.'],['Read the seller','±0','u','Time on the app matters; badges don\'t. 107 sales in 6 months means a reseller.'],['See the offers','-10','u','He missed the offer badge at first. 10 offers in 3 weeks, and still unsold: why?']],
+     h:'make claims checkable, like battery health next to battery life, and explain why an item with offers is still for sale?',w:'93.2% of viewers leave the product page without tapping. For a careful buyer, claims that don\'t add up may be one reason. Not proven yet.'}}
+  ];
+
+  /* Session notes: [theme, hint, P1..P5 (null = not raised), count, Circle's side] */
+  var N=[
+   ['Photos decide whether they read on','Clear photos and a working video help. Unclean ones make an honest item look risky.',['Yes. Exact photos and a working video lifted his trust','Yes. Videos showed real wear','Yes. Most listings looked unclean','Yes. Checked photos for wear','Yes. The best photos decide what he opens'],'5 of 5','93.2% of viewers leave the product page without tapping.'],
+   ['Condition and claims can\'t be checked','Condition words are the seller\'s own, and the year bought has no proof.',['"84% battery is lightly used? Says who?"','Wanted "like new" and a year-bought filter','Condition words aren\'t one system. No bill for the year','Asked for the bill, warranty and year bought','Battery claims that can\'t be true'],'5 of 5','Circle checks every item before shipping, but nobody saw this while deciding.'],
+   ['Left the app to check','For specs, the new price, reviews or a fair price.',['Official stores and Cashify','Google and Amazon','Amazon, Philips and Croma','Google','Reddit, OLX and ChatGPT, for his price'],'5 of 5','Specs and the new price for the exact model are not on the product page.'],
+   ['"Offers" means something different to each person','Each person gave the word a different meaning.',['Can I offer above the price? Can a seller refuse?','Discounts. Ten offers means hers won\'t win','Confusing. "Bids" would be clearer','An auction, and a good-deal sign','A warning: 10 offers, still unsold'],'5 of 5','Sellers accept about 4 offers per listing, and the first to pay wins.'],
+   ['The price feels close to new, or above it','Used only makes sense if it is much cheaper.',['Some above new, with no warranty','Close to new, so she leans to new',null,'₹10,000 used against ₹12,000 to ₹13,000 new',null],'3 of 5','The same 93.2%. Price and trust can\'t be told apart yet.'],
+   ['Key specs are missing','Buyers can\'t judge the item without them.',['Key specs aren\'t at the top',null,'No specs at all','Didn\'t know what motor power to look for',null],'3 of 5','Not measured yet.'],
+   ['Trust signals don\'t add up','Tags, reviews and badges that buyers don\'t believe.',['"Authentic" tag on 3D-printed items. New seller, no sales','5-star reviews that sound fake',null,null,'Badges mean little. 107 sales in 6 months reads as a reseller'],'3 of 5','How the seller score works is not yet known.'],
+   ['Wants a person, or a quick answer','A chat, a call, or a sense of when the seller will reply.',['A seller, or Circle, to talk to','A chat or call with the seller first',null,'No sense of when she\'ll hear back',null],'3 of 5','Half of offers get a reply within 18 minutes, but buyers aren\'t told.'],
+   ['The seller\'s lowest price is hidden, so buyers guess','Test offers sent to find it.',[null,null,'Sent ₹200 to find it','₹5,000 blocked, ₹8,000 went through',null],'2 of 5','About 65% of offer tries fail, and buyers try about 6 times.'],
+   ['The full cost shows up late','The fee appears only after the tap.',['Delivery fee only after Buy Now. "Dangerous."',null,'The fulfilment fee is hidden',null,null],'2 of 5','Only 9.7% of accepted offers get paid. A late fee may be one reason, not proven.'],
+   ['Search and filters','Finding the item in the first place.',[null,'Search mixed up keyboards. Filters hit zero, and going back lost the search','Worked: found coffee makers at once',null,null],'1 of 5 stuck','Not asked yet.'],
+   ['Sign-up asks too much, too early','Personal details before the buyer trusts the app.',['Phone and location before he trusts the app. Used a spare number',null,null,null,null],'1 of 5','Not asked yet.'],
+   ['Sellers want price help, and the final say','A suggested price, a typical range, and the take-home.',[null,'Saw the price tip late. Wanted her take-home',null,'Guessed the market price. Wants a suggestion from photos, condition and year','One quiet line and a typical range'],'3 of 5','"Below the seller\'s minimum" is one reason offer tries fail. Circle says seller pricing is in scope.'],
+   ['Listing photos and video are fiddly','Gallery upload, the video field and the photo minimum.',[null,'Gallery upload and the video prompt',null,'Model questions and the 5-photo minimum. Skipped the video','Put the video in the photo section. Category tips helped'],'3 of 5','Not measured yet.'],
+   ['Waiting on verification and the payout','Sellers want to know when the money arrives.',[null,'Wanted the exact amount in hand',null,null,'Verified 24 hours after posting. Paid about 2 days after pickup'],'2 of 5','Circle\'s deck promises a fast payout.']
+  ];
+
+  var list=d.getElementById('jlist');
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function zone(y){return y<81?'k':y<141?'u':'l';}
+  function face(z){
+    var fill=z==='k'?'#9CEF43':z==='l'?'#F6B9A1':'#E4E6E8';
+    var mouth=z==='k'?'M11 21 Q17 26 23 21':z==='u'?'M11 22 L23 22':'M11 24 Q17 19 23 24';
+    return '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="'+fill+'" stroke="#15202B" stroke-width="2"/><circle cx="12" cy="14" r="2" fill="#15202B"/><circle cx="22" cy="14" r="2" fill="#15202B"/><path d="'+mouth+'" fill="none" stroke="#15202B" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  }
+  function zy(y){return 12+(y-20)*126/180;}
+  function feel(s){
+    var ys=s.map(function(x){return zy(x[4]);});
+    var xs=s.map(function(x,i){return (i+0.5)*100/6;});
+    var p='M'+xs[0]+' '+ys[0];
+    for(var i=1;i<xs.length;i++){var cx=(xs[i-1]+xs[i])/2;p+=' C'+cx+' '+ys[i-1]+' '+cx+' '+ys[i]+' '+xs[i]+' '+ys[i];}
+    var b1=zy(81),b2=zy(141);
+    return '<div class="feel" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="'+b1+'" fill="#F0FCE3"/><rect x="0" y="'+b1+'" width="100" height="'+(b2-b1)+'" fill="#F7F8F9"/><rect x="0" y="'+b2+'" width="100" height="'+(150-b2)+'" fill="#FDEDE6"/><path d="'+p+'" fill="none" stroke="#15202B" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'+
+      '<span class="zl" style="top:4px">Keen</span><span class="zl" style="top:'+(b1+4)+'px">Unsure</span><span class="zl" style="top:'+(b2+4)+'px">Losing trust</span>'+
+      s.map(function(x,i){var dl=x[5].replace('-','−');var c=x[5].charAt(0)==='+'?' up':x[5].charAt(0)==='±'?' flat':'';return '<span class="face" style="left:'+xs[i]+'%;top:'+ys[i]+'px">'+face(zone(x[4]))+'</span><span class="dl'+c+'" style="left:'+xs[i]+'%;top:'+(ys[i]-19)+'px">'+dl+'</span>';}).join('')+'</div>';
+  }
+  function row(label,hint,cells){return '<div class="rl">'+label+(hint?'<span>'+hint+'</span>':'')+'</div>'+cells;}
+  function why(t){return t.map(function(x){return '<span class="bias'+(x[0]==='Works'?' ok':'')+'">'+x[0]+'</span><p>'+esc(x[1])+'</p>';}).join('');}
+  function side(o){
+    return '<div class="side"><h4>'+esc(o.t)+'</h4><p>'+esc(o.p)+'</p><ol class="steps">'+
+      o.st.map(function(x,i){return '<li><span class="st">'+face(x[2])+esc(x[1].replace('-','−'))+'</span><b>'+(i+1)+' · '+esc(x[0])+'</b>'+esc(x[3])+'</li>';}).join('')+
+      '</ol><div class="pair"><div class="h"><small>How might we</small>'+esc(o.h)+'</div><div class="w"><small>Why it may matter for offers</small>'+esc(o.w)+'</div></div></div>';
+  }
+  list.innerHTML=J.map(function(j){
+    var s=j.s;
+    var board='<div class="board">'+
+      row('','', s.map(function(x,i){return '<div class="sh"><i>'+(i+1)+'</i><span>'+esc(x[0])+'<br><span style="font-weight:500;color:#C6CED5">'+esc(x[1])+'</span></span></div>';}).join(''))+
+      row('Doing','What they did', s.map(function(x){return '<div class="c">'+esc(x[2])+'</div>';}).join(''))+
+      row('Thinking','What they said', s.map(function(x){return '<div class="c th">"'+esc(x[3].replace(/^"|"$/g,''))+'"</div>';}).join(''))+
+      row('Feeling','How willing to go on', feel(s))+
+      row('Why it hurts','Where it broke', s.map(function(x){return '<div class="c why">'+why(x[6])+'</div>';}).join(''))+
+      row('How might we','For design', s.map(function(x){return '<div class="c hmw">'+esc(x[7])+'</div>';}).join(''))+
+      '</div>';
+    return '<article class="jm" id="'+j.id+'" aria-label="Journey map of '+esc(j.name)+'">'+
+      '<div class="hd"><h3>'+esc(j.name)+'</h3><span class="who">'+esc(j.tag)+'</span></div><p class="line">'+esc(j.line)+'</p>'+
+      '<div class="persona"><div><small>Who</small>'+esc(j.who)+'</div><div><small>Wants</small>'+esc(j.wants)+'</div><div><small>Buys today</small>'+esc(j.buys)+'</div><div><small>Came in with</small>'+esc(j.came)+'</div></div>'+
+      '<div class="jscroll">'+board+'</div>'+
+      '<div class="moments">'+j.km.map(function(k){return '<div class="'+k[0]+'"><small>'+esc(k[1])+'</small>'+esc(k[2])+'</div>';}).join('')+'</div>'+
+      (j.side?side(j.side):'')+
+      '</article>';
+  }).join('');
+
+  d.getElementById('ntb').innerHTML=N.map(function(r){
+    return '<tr><td>'+esc(r[0])+'<br><span class="small">'+esc(r[1])+'</span></td>'+
+      r[2].map(function(c){return c===null?'<td class="n">Not raised</td>':'<td class="y">'+esc(c)+'</td>';}).join('')+
+      '<td class="cnt">'+esc(r[3])+'</td><td class="cd">'+esc(r[4])+'</td></tr>';
+  }).join('');
+
+  var rbtns=[].slice.call(d.querySelectorAll('#rail button'));
+  var railEl=d.getElementById('rail');
+  function setRail(id){rbtns.forEach(function(b){var on=b.getAttribute('data-j')===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on&&railEl.scrollWidth>railEl.clientWidth+4){railEl.scrollTo({left:Math.max(0,b.offsetLeft-24),behavior:'smooth'});}});}
+  rbtns.forEach(function(b){b.addEventListener('click',function(){var t=d.getElementById(b.getAttribute('data-j'));setRail(b.getAttribute('data-j'));t.scrollIntoView({behavior:'smooth',block:'start'});});});
+  setRail('p1');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setRail(e.target.id);});},{rootMargin:'-35% 0px -55% 0px'});
+    [].forEach.call(list.children,function(a){io.observe(a);});
+  }
+})();
+</script>
+</body>
+</html>
